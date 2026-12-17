@@ -1,5 +1,5 @@
 {
-	"Saved with Cairn version": "6.0.0",
+	"Saved with Cairn version": "6.0.300",
 	"numberPages": 1,
 	"studyComment": "",
 	"mapParameters": {
@@ -18,10 +18,10 @@
 				"nodeTechnoType": "TecEcoAnalysis",
 				"componentType": "TecEcoAnalysis",
 				"nodeComment": "",
-				"componentWidth": 40,
-				"x": 50,
+				"componentWidth": 76,
+				"x": 696,
 				"y": 2,
-				"componentCarrier": "NO_CARRIER",
+				"componentCarrier": "Alternatif 230V",
 				"paramListJson": [
 					{
 						"key": "ConsideredEnvironmentalImpacts",
@@ -94,6 +94,30 @@
 						"value": "EUR"
 					}
 				],
+				"nodePorts": {
+					"right": 1
+				},
+				"nodePortsData": [
+					{
+						"pos": "right",
+						"ports": [
+							{
+								"id": "port1",
+								"name": "PortR0",
+								"position": "right",
+								"carrier": "Alternatif 230V",
+								"carrierType": "ANY_TYPE",
+								"direction": "DATAEXCHANGE",
+								"variable": "Total Capex",
+								"checkunit": "Yes",
+								"coeff": 1,
+								"offset": 0,
+								"defaultport": "No",
+								"enabled": "true"
+							}
+						]
+					}
+				],
 				"labelList": [],
 				"filterConfigListJson": [
 					"Base"
@@ -106,8 +130,8 @@
 				"nodeTechnoType": "SimulationControl",
 				"componentType": "SimulationControl",
 				"nodeComment": "",
-				"componentWidth": 40,
-				"x": 190,
+				"componentWidth": 70,
+				"x": 62,
 				"y": 2,
 				"paramListJson": [
 					{
@@ -205,8 +229,8 @@
 				"nodeTechnoType": "Solver",
 				"componentType": "Solver",
 				"nodeComment": "",
-				"componentWidth": 40,
-				"x": 330,
+				"componentWidth": 73,
+				"x": 208,
 				"y": 2,
 				"paramListJson": [
 					{
@@ -275,8 +299,8 @@
 				"nodeTechnoType": "Electricity",
 				"componentType": "ElectricalCarrier",
 				"nodeComment": "",
-				"componentWidth": 40,
-				"x": 610,
+				"componentWidth": 73,
+				"x": 554,
 				"y": 2,
 				"energyTypeColor": "#E8A317",
 				"paramListJson": [
@@ -344,8 +368,8 @@
 				"nodeTechnoType": "Electricity",
 				"componentType": "ElectricalCarrier",
 				"nodeComment": "",
-				"componentWidth": 40,
-				"x": 470,
+				"componentWidth": 73,
+				"x": 386,
 				"y": 2,
 				"energyTypeColor": "#E8A317",
 				"paramListJson": [
@@ -367,7 +391,7 @@
 					},
 					{
 						"key": "Voltage",
-						"value": "230"
+						"value": 48
 					}
 				],
 				"optionListJson": [
@@ -407,15 +431,176 @@
 				]
 			},
 			{
+				"nodeId": "1122674680",
+				"nodeName": "Bus_budget",
+				"nodeType": "ManualConstraint",
+				"nodeTechnoType": "ManualConstraint",
+				"componentType": "BusFlowBalance",
+				"nodeComment": "",
+				"componentWidth": 71,
+				"x": 908,
+				"y": 4,
+				"componentCarrier": "Alternatif 230V",
+				"paramListJson": [
+					{
+						"key": "ExportIndicators",
+						"value": true
+					},
+					{
+						"key": "InitBusValue",
+						"value": "0"
+					},
+					{
+						"key": "IntervalBetweenIntegrals",
+						"value": "0"
+					},
+					{
+						"key": "MaxConstraint",
+						"value": true
+					},
+					{
+						"key": "MaxConstraintBusValue",
+						"value": 100000,
+						"comment": "Budget max en euros (arbitrairement 100 000 (trop grand mais normal)) mais il sera modifié par l'utilisateur"
+					},
+					{
+						"key": "MaxFlexIntegrateConstraint",
+						"value": false
+					},
+					{
+						"key": "MaxFlexIntegrateConstraintBusValue",
+						"value": "0"
+					},
+					{
+						"key": "MaxIntegrateConstraint",
+						"value": false
+					},
+					{
+						"key": "MaxIntegrateConstraintBusValue",
+						"value": "0"
+					},
+					{
+						"key": "MaxIntegrateSeparateConstraint",
+						"value": false
+					},
+					{
+						"key": "MinConstraint",
+						"value": false
+					},
+					{
+						"key": "MinConstraintBusValue",
+						"value": "0"
+					},
+					{
+						"key": "MinIntegrateConstraint",
+						"value": false
+					},
+					{
+						"key": "MinIntegrateConstraintBusValue",
+						"value": "0"
+					},
+					{
+						"key": "MinIntegrateSeparateConstraint",
+						"value": false
+					},
+					{
+						"key": "PenaltyCost",
+						"value": "1e+12"
+					},
+					{
+						"key": "PeriodIntegrateConstraint",
+						"value": "0"
+					},
+					{
+						"key": "StrictConstraint",
+						"value": false
+					},
+					{
+						"key": "StrictConstraintBusValue",
+						"value": "0"
+					},
+					{
+						"key": "StrictIntegrateConstraint",
+						"value": false
+					},
+					{
+						"key": "StrictIntegrateConstraintBusValue",
+						"value": "0"
+					},
+					{
+						"key": "TimeIntegration",
+						"value": false
+					},
+					{
+						"key": "UseExtrapolationFactor",
+						"value": false
+					},
+					{
+						"key": "WeightUnit",
+						"value": ""
+					}
+				],
+				"optionListJson": [
+					{
+						"key": "ModelClass",
+						"value": "ManualConstraint"
+					},
+					{
+						"key": "Control",
+						"value": ""
+					},
+					{
+						"key": "DataFile",
+						"value": ""
+					},
+					{
+						"key": "PublishUserVariable",
+						"value": ""
+					},
+					{
+						"key": "submodelfile",
+						"value": ""
+					}
+				],
+				"nodePorts": {
+					"left": 1
+				},
+				"nodePortsData": [
+					{
+						"pos": "left",
+						"ports": [
+							{
+								"id": "port1",
+								"name": "PortL0",
+								"position": "left",
+								"carrier": "Alternatif 230V",
+								"carrierType": "ANY_TYPE",
+								"direction": "DATAEXCHANGE",
+								"variable": "",
+								"checkunit": "Yes",
+								"coeff": 1,
+								"offset": 0,
+								"defaultport": "No",
+								"enabled": "true"
+							}
+						]
+					}
+				],
+				"labelListJson": [],
+				"filterConfigListJson": [
+					"Base"
+				]
+			},
+			{
 				"nodeId": "836782881",
 				"nodeName": "NodeLaw#2",
 				"nodeType": "NodeLaw",
 				"nodeTechnoType": "NodeLaw",
 				"componentType": "BusFlowBalance",
 				"nodeComment": "",
-				"componentWidth": 47,
-				"x": 610,
-				"y": 334,
+				"componentWidth": 74,
+				"x": 642,
+				"y": 350,
 				"componentCarrier": "Alternatif 230V",
 				"paramListJson": [
 					{
@@ -463,7 +648,7 @@
 				],
 				"nodePorts": {
 					"left": 2,
-					"right": 2
+					"right": 3
 				},
 				"nodePortsData": [
 					{
@@ -517,6 +702,20 @@
 								"enabled": "true"
 							},
 							{
+								"id": "port5",
+								"name": "PortR2",
+								"position": "right",
+								"carrier": "Alternatif 230V",
+								"carrierType": "ANY_TYPE",
+								"direction": "OUTPUT",
+								"variable": "",
+								"checkunit": "Yes",
+								"coeff": 1,
+								"offset": 0,
+								"defaultport": "No",
+								"enabled": "true"
+							},
+							{
 								"id": "port4",
 								"name": "PortR1",
 								"position": "right",
@@ -545,9 +744,9 @@
 				"nodeTechnoType": "NodeLaw",
 				"componentType": "BusFlowBalance",
 				"nodeComment": "",
-				"componentWidth": 56,
-				"x": 282,
-				"y": 340,
+				"componentWidth": 89,
+				"x": 254,
+				"y": 336,
 				"componentCarrier": "Continu 48V",
 				"paramListJson": [
 					{
@@ -671,15 +870,119 @@
 				]
 			},
 			{
+				"nodeId": "1122565081",
+				"nodeName": "NodeLaw#4",
+				"nodeType": "NodeLaw",
+				"nodeTechnoType": "NodeLaw",
+				"componentType": "BusFlowBalance",
+				"nodeComment": "",
+				"componentWidth": 74,
+				"x": 1026,
+				"y": 138,
+				"componentCarrier": "Alternatif 230V",
+				"paramListJson": [
+					{
+						"key": "ExportIndicators",
+						"value": true
+					},
+					{
+						"key": "InitBusValue",
+						"value": "0"
+					},
+					{
+						"key": "StrictConstraintBusValue",
+						"value": "0"
+					},
+					{
+						"key": "UseExtrapolationFactor",
+						"value": false
+					},
+					{
+						"key": "WeightUnit",
+						"value": ""
+					}
+				],
+				"optionListJson": [
+					{
+						"key": "ModelClass",
+						"value": "NodeLaw"
+					},
+					{
+						"key": "Control",
+						"value": ""
+					},
+					{
+						"key": "DataFile",
+						"value": ""
+					},
+					{
+						"key": "PublishUserVariable",
+						"value": ""
+					},
+					{
+						"key": "submodelfile",
+						"value": ""
+					}
+				],
+				"nodePorts": {
+					"left": 1,
+					"right": 1
+				},
+				"nodePortsData": [
+					{
+						"pos": "left",
+						"ports": [
+							{
+								"id": "port1",
+								"name": "PortL0",
+								"position": "left",
+								"carrier": "Alternatif 230V",
+								"carrierType": "ANY_TYPE",
+								"direction": "INPUT",
+								"variable": "",
+								"checkunit": "Yes",
+								"coeff": 1,
+								"offset": 0,
+								"defaultport": "No",
+								"enabled": "true"
+							}
+						]
+					},
+					{
+						"pos": "right",
+						"ports": [
+							{
+								"id": "port2",
+								"name": "PortR0",
+								"position": "right",
+								"carrier": "Alternatif 230V",
+								"carrierType": "ANY_TYPE",
+								"direction": "OUTPUT",
+								"variable": "",
+								"checkunit": "Yes",
+								"coeff": 1,
+								"offset": 0,
+								"defaultport": "No",
+								"enabled": "true"
+							}
+						]
+					}
+				],
+				"labelListJson": [],
+				"filterConfigListJson": [
+					"Base"
+				]
+			},
+			{
 				"nodeId": "560958759",
 				"nodeName": "Réseau Enedis (éjection)",
 				"nodeType": "GridFree",
 				"nodeTechnoType": "GridFree",
 				"componentType": "Grid",
 				"nodeComment": "",
-				"componentWidth": 58,
-				"x": 518,
-				"y": 168,
+				"componentWidth": 76,
+				"x": 550,
+				"y": 138,
 				"componentCarrier": "Alternatif 230V",
 				"paramListJson": [
 					{
@@ -928,9 +1231,9 @@
 				"nodeTechnoType": "GridFreeInjection",
 				"componentType": "Grid",
 				"nodeComment": "",
-				"componentWidth": 55,
-				"x": 798,
-				"y": 370,
+				"componentWidth": 76,
+				"x": 934,
+				"y": 474,
 				"componentCarrier": "Alternatif 230V",
 				"paramListJson": [
 					{
@@ -955,7 +1258,8 @@
 					},
 					{
 						"key": "ConstantSellPrice",
-						"value": "11"
+						"value": "11",
+						"comment": "Pour l'instant on se contente de modéliser les petites intsallations"
 					},
 					{
 						"key": "EcoInvestModel",
@@ -1173,15 +1477,15 @@
 				]
 			},
 			{
-				"nodeId": "560954902",
-				"nodeName": "Consommation éléctrique",
+				"nodeId": "4199010995",
+				"nodeName": "Consommation eau chaude",
 				"nodeType": "SourceLoad",
 				"nodeTechnoType": "SourceLoad",
 				"componentType": "SourceLoad",
 				"nodeComment": "",
-				"componentWidth": 58,
-				"x": 796,
-				"y": 270,
+				"componentWidth": 79,
+				"x": 1222,
+				"y": 132,
 				"componentCarrier": "Alternatif 230V",
 				"paramListJson": [
 					{
@@ -1386,7 +1690,7 @@
 					},
 					{
 						"key": "Weight",
-						"value": "1"
+						"value": "1.5"
 					},
 					{
 						"key": "WeightUnit",
@@ -1434,8 +1738,7 @@
 					},
 					{
 						"key": "UseProfileLoadFlux",
-						"value": "Foyer.ConsoElec",
-						"comment": "Consommation électrique d'un foyer de 4 personnes"
+						"value": "Foyer.ConsoECSProfil"
 					},
 					{
 						"key": "UseProfileLoadFluxSeasonal",
@@ -1487,16 +1790,16 @@
 				]
 			},
 			{
-				"nodeId": "996109657",
-				"nodeName": "Panneau photovoltaïque",
+				"nodeId": "560954902",
+				"nodeName": "Consommation éléctrique",
 				"nodeType": "SourceLoad",
 				"nodeTechnoType": "SourceLoad",
 				"componentType": "SourceLoad",
 				"nodeComment": "",
-				"componentWidth": 55,
-				"x": 90,
-				"y": 346,
-				"componentCarrier": "Continu 48V",
+				"componentWidth": 88,
+				"x": 928,
+				"y": 340,
+				"componentCarrier": "Alternatif 230V",
 				"paramListJson": [
 					{
 						"key": "AddHeatConsumerModel",
@@ -1700,11 +2003,328 @@
 					},
 					{
 						"key": "Weight",
-						"value": "1"
+						"value": "8.5"
 					},
 					{
 						"key": "WeightUnit",
 						"value": ""
+					}
+				],
+				"optionListJson": [
+					{
+						"key": "ModelClass",
+						"value": "SourceLoad"
+					},
+					{
+						"key": "Control",
+						"value": ""
+					},
+					{
+						"key": "DataFile",
+						"value": ""
+					},
+					{
+						"key": "PublishUserVariable",
+						"value": ""
+					},
+					{
+						"key": "submodelfile",
+						"value": ""
+					},
+					{
+						"key": "Direction",
+						"value": "Load"
+					}
+				],
+				"timeSeriesListJson": [
+					{
+						"key": "ComponentAvailability",
+						"value": ""
+					},
+					{
+						"key": "UseProfileCostShedding",
+						"value": ""
+					},
+					{
+						"key": "UseProfileEnergyPrice",
+						"value": ""
+					},
+					{
+						"key": "UseProfileLoadFlux",
+						"value": "Foyer.ConsoElecProfil",
+						"comment": "Consommation électrique d'un foyer de 4 personnes"
+					},
+					{
+						"key": "UseProfileLoadFluxSeasonal",
+						"value": ""
+					},
+					{
+						"key": "UseProfileMaxShedding",
+						"value": ""
+					},
+					{
+						"key": "UseStartStopProfile",
+						"value": ""
+					}
+				],
+				"nodePorts": {
+					"left": 1
+				},
+				"nodePortsData": [
+					{
+						"pos": "left",
+						"ports": [
+							{
+								"id": "PortSourceLoadFlow",
+								"name": "PortL0",
+								"position": "left",
+								"carrier": "Alternatif 230V",
+								"carrierType": "ANY_TYPE",
+								"direction": "INPUT",
+								"variable": "SourceLoadFlow",
+								"checkunit": "Yes",
+								"coeff": 1,
+								"offset": 0,
+								"defaultport": "Yes",
+								"enabled": "true"
+							}
+						]
+					}
+				],
+				"labelListJson": [],
+				"filterConfigListJson": [
+					"Base",
+					"EcoInvestModel",
+					"EnvironmentModel",
+					"GeometryModel",
+					"AddOperationConstraints",
+					"TimeSeriesForecast",
+					"ControlOptions",
+					"CompensationConstraints"
+				]
+			},
+			{
+				"nodeId": "996109657",
+				"nodeName": "Panneau photovoltaïque",
+				"nodeType": "SourceLoad",
+				"nodeTechnoType": "SourceLoad",
+				"componentType": "SourceLoad",
+				"nodeComment": "",
+				"componentWidth": 91,
+				"x": 30,
+				"y": 342,
+				"componentCarrier": "Continu 48V",
+				"paramListJson": [
+					{
+						"key": "AddHeatConsumerModel",
+						"value": false
+					},
+					{
+						"key": "AddPeakShavingDetailed",
+						"value": false
+					},
+					{
+						"key": "AddSheddingDetailed",
+						"value": false
+					},
+					{
+						"key": "AddSheddingTS",
+						"value": false
+					},
+					{
+						"key": "AddStaticCompensation",
+						"value": false
+					},
+					{
+						"key": "AddVariableCostModel",
+						"value": false
+					},
+					{
+						"key": "Area",
+						"value": "0"
+					},
+					{
+						"key": "Capex",
+						"value": 200,
+						"comment": "Unit = m²"
+					},
+					{
+						"key": "ComputeOptimalPrice",
+						"value": false
+					},
+					{
+						"key": "CondenseVariablesOnTP",
+						"value": false
+					},
+					{
+						"key": "CostShedding",
+						"value": "0"
+					},
+					{
+						"key": "EcoInvestModel",
+						"value": true
+					},
+					{
+						"key": "EnvironmentModel",
+						"value": false
+					},
+					{
+						"key": "ExportIndicators",
+						"value": true
+					},
+					{
+						"key": "FixedOpex",
+						"value": "0",
+						"comment": "Frais d'entretiens"
+					},
+					{
+						"key": "FixedOpexOffset",
+						"value": "0"
+					},
+					{
+						"key": "FixedStaticCompensation",
+						"value": false
+					},
+					{
+						"key": "GeometryModel",
+						"value": false
+					},
+					{
+						"key": "LPModelONLY",
+						"value": true
+					},
+					{
+						"key": "LPWeightOptimization",
+						"value": true
+					},
+					{
+						"key": "LifeTime",
+						"value": 30
+					},
+					{
+						"key": "Mass",
+						"value": "0"
+					},
+					{
+						"key": "MaxEffect",
+						"value": "0"
+					},
+					{
+						"key": "MaxEffectCapex",
+						"value": "0"
+					},
+					{
+						"key": "MaxEffectOpex",
+						"value": "0"
+					},
+					{
+						"key": "MaxFlow",
+						"value": "10000",
+						"comment": ""
+					},
+					{
+						"key": "MaxPrice",
+						"value": "100"
+					},
+					{
+						"key": "MaxShedding",
+						"value": "0"
+					},
+					{
+						"key": "MaxTimeShedding",
+						"value": "0"
+					},
+					{
+						"key": "MinSheddingStandBy",
+						"value": "0"
+					},
+					{
+						"key": "MinSize",
+						"value": "0"
+					},
+					{
+						"key": "PiecewiseArea",
+						"value": false
+					},
+					{
+						"key": "PiecewiseCapex",
+						"value": false
+					},
+					{
+						"key": "PiecewiseMass",
+						"value": false
+					},
+					{
+						"key": "PiecewiseVolume",
+						"value": false
+					},
+					{
+						"key": "Replacement",
+						"value": "0"
+					},
+					{
+						"key": "ReplacementOffset",
+						"value": "0"
+					},
+					{
+						"key": "SeasonalCosts",
+						"value": false
+					},
+					{
+						"key": "SeasonalPrevisions",
+						"value": false
+					},
+					{
+						"key": "StaticCompensationValue",
+						"value": "0"
+					},
+					{
+						"key": "TimeSpan",
+						"value": "1"
+					},
+					{
+						"key": "TotalCapexCoefficient",
+						"value": "1"
+					},
+					{
+						"key": "TotalCapexOffset",
+						"value": "0"
+					},
+					{
+						"key": "TryRelaxationArea",
+						"value": true
+					},
+					{
+						"key": "TryRelaxationCapex",
+						"value": true
+					},
+					{
+						"key": "TryRelaxationMass",
+						"value": true
+					},
+					{
+						"key": "TryRelaxationVolume",
+						"value": true
+					},
+					{
+						"key": "UseControlledFlux",
+						"value": false
+					},
+					{
+						"key": "UseWeightedFlux",
+						"value": false
+					},
+					{
+						"key": "Volume",
+						"value": "0"
+					},
+					{
+						"key": "Weight",
+						"value": "-100"
+					},
+					{
+						"key": "WeightUnit",
+						"value": "m2"
 					}
 				],
 				"optionListJson": [
@@ -1806,9 +2426,9 @@
 				"nodeTechnoType": "Converter",
 				"componentType": "Converter",
 				"nodeComment": "",
-				"componentWidth": 58,
-				"x": 452,
-				"y": 338,
+				"componentWidth": 82,
+				"x": 446,
+				"y": 352,
 				"componentCarrier": "Continu 48V",
 				"paramListJson": [
 					{
@@ -1821,7 +2441,7 @@
 					},
 					{
 						"key": "Capex",
-						"value": "0"
+						"value": 97000
 					},
 					{
 						"key": "CondenseVariablesOnTP",
@@ -1873,11 +2493,11 @@
 					},
 					{
 						"key": "LPWeightOptimization",
-						"value": false
+						"value": true
 					},
 					{
 						"key": "LifeTime",
-						"value": "1"
+						"value": "20"
 					},
 					{
 						"key": "Mass",
@@ -1885,7 +2505,7 @@
 					},
 					{
 						"key": "MaxPower",
-						"value": "1e+12"
+						"value": -0.02
 					},
 					{
 						"key": "MinPower",
@@ -1977,7 +2597,8 @@
 					},
 					{
 						"key": "WeightUnit",
-						"value": ""
+						"value": "MW",
+						"comment": "Puissance transmissible à optimiser"
 					}
 				],
 				"optionListJson": [
@@ -2083,9 +2704,9 @@
 				"nodeTechnoType": "StorageGen",
 				"componentType": "Storage",
 				"nodeComment": "",
-				"componentWidth": 55,
-				"x": 288,
-				"y": 212,
+				"componentWidth": 79,
+				"x": 256,
+				"y": 138,
 				"componentCarrier": "Continu 48V",
 				"paramListJson": [
 					{
@@ -2098,7 +2719,7 @@
 					},
 					{
 						"key": "AddSocConstraints",
-						"value": false
+						"value": true
 					},
 					{
 						"key": "Area",
@@ -2106,7 +2727,7 @@
 					},
 					{
 						"key": "Capex",
-						"value": "0"
+						"value": "700000"
 					},
 					{
 						"key": "CondenseVariablesOnTP",
@@ -2122,7 +2743,7 @@
 					},
 					{
 						"key": "Eta",
-						"value": "1"
+						"value": 0.95
 					},
 					{
 						"key": "ExportIndicators",
@@ -2130,7 +2751,7 @@
 					},
 					{
 						"key": "FinalSOC",
-						"value": "1"
+						"value": 0.5
 					},
 					{
 						"key": "FixedOpex",
@@ -2150,7 +2771,7 @@
 					},
 					{
 						"key": "ImposeStrictFinalSOC",
-						"value": false
+						"value": true
 					},
 					{
 						"key": "InitSOC",
@@ -2170,7 +2791,8 @@
 					},
 					{
 						"key": "LifeTime",
-						"value": "1"
+						"value": 20,
+						"comment": "Durée de vie de la batterie"
 					},
 					{
 						"key": "Mass",
@@ -2178,15 +2800,15 @@
 					},
 					{
 						"key": "MaxEsto",
-						"value": "-1e+08"
+						"value": "-0.03"
 					},
 					{
 						"key": "MaxFlowCharge",
-						"value": "1e+08"
+						"value": 100000000
 					},
 					{
 						"key": "MaxFlowDischarge",
-						"value": "1e+08"
+						"value": 100000000
 					},
 					{
 						"key": "MaxPressure",
@@ -2194,11 +2816,11 @@
 					},
 					{
 						"key": "MaxSOC",
-						"value": "1"
+						"value": 0.9
 					},
 					{
 						"key": "MinEsto",
-						"value": "0"
+						"value": 0
 					},
 					{
 						"key": "MinFlowCharge",
@@ -2210,7 +2832,7 @@
 					},
 					{
 						"key": "MinSOC",
-						"value": "0"
+						"value": 0.1
 					},
 					{
 						"key": "MinSize",
@@ -2282,11 +2904,11 @@
 					},
 					{
 						"key": "Weight",
-						"value": "1"
+						"value": 1
 					},
 					{
 						"key": "WeightUnit",
-						"value": ""
+						"value": "MWh"
 					}
 				],
 				"optionListJson": [
@@ -2387,6 +3009,320 @@
 					"TimeSeriesForecast",
 					"AddPressureModel"
 				]
+			},
+			{
+				"nodeId": "4199013739",
+				"nodeName": "Chauffe-eau",
+				"nodeType": "StorageGen",
+				"nodeTechnoType": "StorageGen",
+				"componentType": "Storage",
+				"nodeComment": "",
+				"componentWidth": 79,
+				"x": 820,
+				"y": 134,
+				"componentCarrier": "Alternatif 230V",
+				"paramListJson": [
+					{
+						"key": "AddFinalStorageValue",
+						"value": false
+					},
+					{
+						"key": "AddPressureModel",
+						"value": false
+					},
+					{
+						"key": "AddSocConstraints",
+						"value": false
+					},
+					{
+						"key": "Area",
+						"value": "0"
+					},
+					{
+						"key": "Capex",
+						"value": "0"
+					},
+					{
+						"key": "CondenseVariablesOnTP",
+						"value": false
+					},
+					{
+						"key": "EcoInvestModel",
+						"value": false
+					},
+					{
+						"key": "EnvironmentModel",
+						"value": false
+					},
+					{
+						"key": "Eta",
+						"value": "1"
+					},
+					{
+						"key": "ExportIndicators",
+						"value": true
+					},
+					{
+						"key": "FinalSOC",
+						"value": "1"
+					},
+					{
+						"key": "FixedOpex",
+						"value": "0"
+					},
+					{
+						"key": "FixedOpexOffset",
+						"value": "0"
+					},
+					{
+						"key": "FlowDirection",
+						"value": false
+					},
+					{
+						"key": "GeometryModel",
+						"value": false
+					},
+					{
+						"key": "ImposeStrictFinalSOC",
+						"value": false
+					},
+					{
+						"key": "InitSOC",
+						"value": "0.5"
+					},
+					{
+						"key": "KLoss",
+						"value": "0"
+					},
+					{
+						"key": "LPModelONLY",
+						"value": false
+					},
+					{
+						"key": "LPWeightOptimization",
+						"value": false
+					},
+					{
+						"key": "LifeTime",
+						"value": "1"
+					},
+					{
+						"key": "Mass",
+						"value": "0"
+					},
+					{
+						"key": "MaxEsto",
+						"value": "0.0093"
+					},
+					{
+						"key": "MaxFlowCharge",
+						"value": 0.0025,
+						"comment": "Puissance maximale de la résistance : valeur moyenne de 2,5 kW"
+					},
+					{
+						"key": "MaxFlowDischarge",
+						"value": "1e+08",
+						"comment": ""
+					},
+					{
+						"key": "MaxPressure",
+						"value": "350"
+					},
+					{
+						"key": "MaxSOC",
+						"value": "1"
+					},
+					{
+						"key": "MinEsto",
+						"value": "0"
+					},
+					{
+						"key": "MinFlowCharge",
+						"value": "0"
+					},
+					{
+						"key": "MinFlowDischarge",
+						"value": "0"
+					},
+					{
+						"key": "MinSOC",
+						"value": "0"
+					},
+					{
+						"key": "MinSize",
+						"value": "0"
+					},
+					{
+						"key": "PiecewiseArea",
+						"value": false
+					},
+					{
+						"key": "PiecewiseCapex",
+						"value": false
+					},
+					{
+						"key": "PiecewiseMass",
+						"value": false
+					},
+					{
+						"key": "PiecewiseVolume",
+						"value": false
+					},
+					{
+						"key": "Replacement",
+						"value": "0"
+					},
+					{
+						"key": "ReplacementOffset",
+						"value": "0"
+					},
+					{
+						"key": "SeasonalCosts",
+						"value": false
+					},
+					{
+						"key": "SeasonalPrevisions",
+						"value": false
+					},
+					{
+						"key": "StoragePrice",
+						"value": "0"
+					},
+					{
+						"key": "TotalCapexCoefficient",
+						"value": "1"
+					},
+					{
+						"key": "TotalCapexOffset",
+						"value": "0"
+					},
+					{
+						"key": "TryRelaxationArea",
+						"value": true
+					},
+					{
+						"key": "TryRelaxationCapex",
+						"value": true
+					},
+					{
+						"key": "TryRelaxationMass",
+						"value": true
+					},
+					{
+						"key": "TryRelaxationVolume",
+						"value": true
+					},
+					{
+						"key": "Volume",
+						"value": "0"
+					},
+					{
+						"key": "Weight",
+						"value": "1"
+					},
+					{
+						"key": "WeightUnit",
+						"value": "MWh"
+					}
+				],
+				"optionListJson": [
+					{
+						"key": "ModelClass",
+						"value": "StorageGen"
+					},
+					{
+						"key": "Control",
+						"value": ""
+					},
+					{
+						"key": "DataFile",
+						"value": ""
+					},
+					{
+						"key": "PublishUserVariable",
+						"value": ""
+					},
+					{
+						"key": "submodelfile",
+						"value": ""
+					}
+				],
+				"timeSeriesListJson": [
+					{
+						"key": "ComponentAvailability",
+						"value": ""
+					},
+					{
+						"key": "UseProfileAllowCharge",
+						"value": ""
+					},
+					{
+						"key": "UseProfileAllowDischarge",
+						"value": ""
+					},
+					{
+						"key": "UseProfileCapacityMultiplier",
+						"value": ""
+					},
+					{
+						"key": "UseProfileFinalStorageValue",
+						"value": ""
+					}
+				],
+				"nodePorts": {
+					"left": 1,
+					"right": 1
+				},
+				"nodePortsData": [
+					{
+						"pos": "left",
+						"ports": [
+							{
+								"id": "port1",
+								"name": "PortR0",
+								"position": "left",
+								"carrier": "Alternatif 230V",
+								"carrierType": "ANY_TYPE",
+								"direction": "INPUT",
+								"variable": "ChargeFlow",
+								"checkunit": "Yes",
+								"coeff": 1,
+								"offset": 0,
+								"defaultport": "No",
+								"enabled": "true"
+							}
+						]
+					},
+					{
+						"pos": "right",
+						"ports": [
+							{
+								"id": "PortFlow",
+								"name": "PortL0",
+								"position": "right",
+								"carrier": "Alternatif 230V",
+								"carrierType": "ANY_TYPE",
+								"direction": "OUTPUT",
+								"variable": "DischargeFlow",
+								"checkunit": "Yes",
+								"coeff": 1,
+								"offset": 0,
+								"defaultport": "Yes",
+								"enabled": "true"
+							}
+						]
+					}
+				],
+				"labelListJson": [],
+				"filterConfigListJson": [
+					"Base",
+					"EcoInvestModel",
+					"EnvironmentModel",
+					"GeometryModel",
+					"AddOperationConstraints",
+					"TimeSeriesForecast",
+					"AddPressureModel"
+				]
 			}
 		],
 		"DuplicateComponents": [],
@@ -2399,12 +3335,63 @@
 				"headSocketName": "PortL0",
 				"listPoint": [
 					{
-						"x": 260,
-						"y": 240
+						"x": 216,
+						"y": 178
 					},
 					{
-						"x": 260,
-						"y": 360
+						"x": 216,
+						"y": 374
+					}
+				]
+			},
+			{
+				"linkType": "straight",
+				"tailNodeName": "Bus_budget",
+				"tailSocketName": "PortL0",
+				"headNodeName": "TecEco",
+				"headSocketName": "PortR0",
+				"listPoint": [
+					{
+						"x": 864,
+						"y": 40
+					},
+					{
+						"x": 864,
+						"y": 40
+					}
+				]
+			},
+			{
+				"linkType": "straight",
+				"tailNodeName": "Chauffe-eau",
+				"tailSocketName": "PortL0",
+				"headNodeName": "NodeLaw#4",
+				"headSocketName": "PortL0",
+				"listPoint": [
+					{
+						"x": 962,
+						"y": 174
+					},
+					{
+						"x": 962,
+						"y": 174
+					}
+				]
+			},
+			{
+				"linkType": "straight",
+				"tailNodeName": "Consommation éléctrique",
+				"tailSocketName": "PortL0",
+				"headNodeName": "NodeLaw#2",
+				"headSocketName": "PortR2",
+				"listPoint": [
+					{
+						"x": 822,
+						"y": 384
+					},
+					{
+						"x": 822,
+						"y": 386
 					}
 				]
 			},
@@ -2412,16 +3399,16 @@
 				"linkType": "straight",
 				"tailNodeName": "NodeLaw#2",
 				"tailSocketName": "PortR1",
-				"headNodeName": "Consommation éléctrique",
-				"headSocketName": "PortL0",
+				"headNodeName": "Chauffe-eau",
+				"headSocketName": "PortR0",
 				"listPoint": [
 					{
-						"x": 708,
-						"y": 364
+						"x": 768,
+						"y": 400
 					},
 					{
-						"x": 708,
-						"y": 298
+						"x": 768,
+						"y": 174
 					}
 				]
 			},
@@ -2434,11 +3421,11 @@
 				"listPoint": [
 					{
 						"x": 574,
-						"y": 364
+						"y": 392
 					},
 					{
 						"x": 574,
-						"y": 366
+						"y": 392
 					}
 				]
 			},
@@ -2450,12 +3437,12 @@
 				"headSocketName": "PortR0",
 				"listPoint": [
 					{
-						"x": 708,
-						"y": 350
+						"x": 792,
+						"y": 374
 					},
 					{
-						"x": 708,
-						"y": 398
+						"x": 792,
+						"y": 512
 					}
 				]
 			},
@@ -2467,12 +3454,12 @@
 				"headSocketName": "PortL1",
 				"listPoint": [
 					{
-						"x": 362,
-						"y": 374
+						"x": 378,
+						"y": 386
 					},
 					{
-						"x": 362,
-						"y": 240
+						"x": 378,
+						"y": 178
 					}
 				]
 			},
@@ -2485,11 +3472,28 @@
 				"listPoint": [
 					{
 						"x": 430,
-						"y": 360
+						"y": 374
 					},
 					{
 						"x": 430,
-						"y": 366
+						"y": 392
+					}
+				]
+			},
+			{
+				"linkType": "straight",
+				"tailNodeName": "NodeLaw#4",
+				"tailSocketName": "PortR0",
+				"headNodeName": "Consommation eau chaude",
+				"headSocketName": "PortL0",
+				"listPoint": [
+					{
+						"x": 1160,
+						"y": 174
+					},
+					{
+						"x": 1160,
+						"y": 172
 					}
 				]
 			},
@@ -2502,11 +3506,11 @@
 				"listPoint": [
 					{
 						"x": 206,
-						"y": 374
+						"y": 388
 					},
 					{
 						"x": 206,
-						"y": 374
+						"y": 386
 					}
 				]
 			},
@@ -2518,8 +3522,8 @@
 				"headSocketName": "PortL0",
 				"listPoint": [
 					{
-						"x": 546,
-						"y": 350
+						"x": 588,
+						"y": 380
 					}
 				]
 			}

@@ -1,16 +1,22 @@
-from cairnopen import *          # ou: from cairn import *  
+from cairnopen import *
 import os
+import shutil
 import pandas as pd
 import requests
 from urllib.parse import quote
 
-STUDY_JSON  = "C:/Users/marti/OneDrive/Desktop/UE14/Mini_Projet/Cairn/First_Model.json"          # l'étude du Viewer
-RESULTS_DIR = "results_first_model"       # dossier de sortie
+app_home = os.getcwd()
 
+simuPath = os.path.join(app_home, 'results') # dossier où seront stockés les résultats de simulation
+dataPath = os.path.join(app_home, 'data')    # dossier contenant les données
+
+simuFile = 'model.json'       # Nom du fichier d'étude
+simuFull = os.path.join(simuPath, simuFile)
+shutil.copy(os.path.join(dataPath, simuFile), simuFull)
 
 # charger l'étude
 cairn_instance = CairnAPI(True)
-problem = cairn_instance.read_study(STUDY_JSON)
+problem = cairn_instance.read_study(simuFull)
 
 def adresse_vers_coordonnees(adresse: str) -> tuple[float, float] | None:
     adresse = quote(adresse)
@@ -18,7 +24,7 @@ def adresse_vers_coordonnees(adresse: str) -> tuple[float, float] | None:
     Prend une adresse(str) et renvoie (latitude, longitude).
     Renvoie None si l'adresse est introuvable.
     """
-    url = "https://data.geopf.fr/geocodage/search?q="+adresse+"&autocomplete=1&index=address&limit=10&returntruegeometry=false""
+    url = "https://data.geopf.fr/geocodage/search?q="+adresse+"&autocomplete=1&index=address&limit=10&returntruegeometry=false"
     
     response = requests.get(url)
     data = response.json()
@@ -121,10 +127,10 @@ def get_annual_tilted_irradiance_average(
 
 # Code pour actualiser les valeurs donnés par l'utilisateur
 def donnees_utilisateur(c_postal, chauffage_elec: bool, conso_elec_an: float, surf_max:float, budget:float, vol_chauffe_eau: float = 200, inclinaison: float = 30, direction: float = 0):
-    bus_budget = problem.get_component("Bus_budget")
+    bus_budget = problem.get_bus("Bus_budget")
     bus_budget.set_setting_value("MaxConstraintBusValue", budget)
 
-    panneau = problem.get_component("panneau photovoltaïque")
+    panneau = problem.get_component("Panneau photovoltaïque")
     panneau.set_setting_value("Weight",-surf_max)
     conso_tot = problem.get_component("Consommation éléctrique")
     conso_chauffe_eau = problem.get_component("Consommation eau chaude")
@@ -141,76 +147,85 @@ def donnees_utilisateur(c_postal, chauffage_elec: bool, conso_elec_an: float, su
     chauffe_eau = problem.get_component("Chauffe-eau")
     chauffe_eau.set_setting_value("MaxEsto",0.0000465*vol_chauffe_eau) #Conversion de la taille en litre en équivalent batterie (pour deltaT = 40 degrès)
     (lat,lon) = adresse_vers_coordonnees(c_postal)
-    get_annual_tilted_irradiance_average(lat, lon, inclinaison, direction).to_csv("C:/Users/marti/OneDrive/Desktop/UE14/Mini_Projet/code/ensoleillement.csv",sep = ";",index = False,header=False)
+    get_annual_tilted_irradiance_average(lat, lon, inclinaison, direction).to_csv(os.path.join(dataPath, "ensoleillement.csv"),sep = ";",index = False,header=False)
 
 
 # les profils temporels (timeseries)
 def charger_profils_fichier(problem, fichier_csv): #profils déjà regroupés dans un fichier CSV de timeseries
-    problem.add_timeseries(fichier_csv)
+    problem.add_timeseries(os.path.join(dataPath, fichier_csv))
 
-charger_profils_fichier(problem, "C:/Users/marti/OneDrive/Desktop/UE14/Mini_Projet/code/conso_unitaire.csv")   # dossier à changer avec des "vraies" données
-charger_profils_fichier(problem, "C:/Users/marti/OneDrive/Desktop/UE14/Mini_Projet/code/ensoleillement.csv") #idem
-charger_profils_fichier(problem,"C:/Users/marti/OneDrive/Desktop/UE14/Mini_Projet/code/conso_eau_chaude.csv")
+if __name__ == "__main__":
 
-# régler l'horizon de simulation (composant "Cairn" = SimulationControl)
-simu = problem.get_simulation_control()
-simu.set_setting_value("FutureSize", 8760)      # test sur 1 an
-print("Horizon :", simu.get_setting_value("FutureSize"), "heures")
+    list_bus = problem.buses
+    print(list_bus)
 
-'''
-#paramétrer les composants clés (noms exacts tels qu'ils apparaissent dans le JSON)
-onduleur = problem.get_component("Onduleur")
-onduleur.set_setting_value("Efficiency", 0.96) # Onduleur : rendement (Efficiency=1 par défaut dans l'étude)
+    list_components = problem.get_components()
+    print(list_components)
 
-# Batterie : SOC initial 50 %, pas de pertes (Eta=1, KLoss=0 par défaut)
-batterie = problem.get_component("batterie")
-batterie.set_setting_value("InitSOC", 0.5)
+    donnees_utilisateur("75001", True, 10_000, 20, 30000)
 
-# Réseau : prix constants (Buy=200, Sell=11)
-reseau_achat = problem.get_component("Réseau Enedis (éjection)")    
-reseau_vente = problem.get_component("Réseau Enedis (injection)")   
-print("Prix achat :", reseau_achat.get_setting_value("ConstantBuyPrice"))
-print("Prix vente :", reseau_vente.get_setting_value("ConstantSellPrice"))
-'''
+    charger_profils_fichier(problem, "conso_unitaire.csv")   # dossier à changer avec des "vraies" données
+    charger_profils_fichier(problem, "ensoleillement.csv") #idem
+    charger_profils_fichier(problem,"conso_eau_chaude.csv")
 
-#analyse technico-économique (composant "TecEco") 
-tea = problem.get_tech_eco_analysis()
-print("Modèle éco :", "OptimNPV,", "NbYear =", tea.get_setting_value("NbYear"))
+    # régler l'horizon de simulation (composant "Cairn" = SimulationControl)
+    simu = problem.get_simulation_control()
+    simu.set_setting_value("FutureSize", 8760)      # test sur 1 an
+    print("Horizon :", simu.get_setting_value("FutureSize"), "heures")
+
+    '''
+    #paramétrer les composants clés (noms exacts tels qu'ils apparaissent dans le JSON)
+    onduleur = problem.get_component("Onduleur")
+    onduleur.set_setting_value("Efficiency", 0.96) # Onduleur : rendement (Efficiency=1 par défaut dans l'étude)
+
+    # Batterie : SOC initial 50 %, pas de pertes (Eta=1, KLoss=0 par défaut)
+    batterie = problem.get_component("batterie")
+    batterie.set_setting_value("InitSOC", 0.5)
+
+    # Réseau : prix constants (Buy=200, Sell=11)
+    reseau_achat = problem.get_component("Réseau Enedis (éjection)")    
+    reseau_vente = problem.get_component("Réseau Enedis (injection)")   
+    print("Prix achat :", reseau_achat.get_setting_value("ConstantBuyPrice"))
+    print("Prix vente :", reseau_vente.get_setting_value("ConstantSellPrice"))
+    '''
+
+    #analyse technico-économique (composant "TecEco") 
+    tea = problem.get_tech_eco_analysis()
+    print("Modèle éco :", "OptimNPV,", "NbYear =", tea.get_setting_value("NbYear"))
 
 
-#sauvegarde, initialisation, résolution
-problem.save_study("First_Model.json") 
+    #sauvegarde, initialisation, résolution
+    problem.save_study("model.json") 
 
-os.makedirs(RESULTS_DIR, exist_ok=True)
-status = problem.run(RESULTS_DIR)
-print("Statut du run :", status)
+    status = problem.run(simuPath)
+    print("Statut du run :", status)
 
-#exploiter les résultats
-batterie = problem.get_component("batterie")
-print("Capacité optimale batterie :", batterie.get_indicator_value("Storage Optimal Capacity", "PLAN"))
-onduleur = problem.get_component("Onduleur")
-print("Taille installée onduleur :", onduleur.get_indicator_value("Installed Optimal Size", "PLAN"))
+    #exploiter les résultats
+    batterie = problem.get_component("batterie")
+    print("Capacité optimale batterie :", batterie.get_indicator_value("Storage Optimal Capacity", "PLAN"))
+    onduleur = problem.get_component("Onduleur")
+    print("Taille installée onduleur :", onduleur.get_indicator_value("Installed Optimal Size", "PLAN"))
 
-#flux horaires : charge/décharge de la batterie, production PV, flux réseau
-charge     = batterie.get_var_value("ChargeFlow")      
-decharge   = batterie.get_var_value("DischargeFlow")
+    #flux horaires : charge/décharge de la batterie, production PV, flux réseau
+    charge     = batterie.get_var_value("ChargeFlow")      
+    decharge   = batterie.get_var_value("DischargeFlow")
 
-reseau_achat = problem.get_component("Réseau Enedis (éjection)")
-achat = reseau_achat.get_var_value("GridFlow")
+    reseau_achat = problem.get_component("Réseau Enedis (éjection)")
+    achat = reseau_achat.get_var_value("GridFlow")
 
-reseau_vente = problem.get_component("Réseau Enedis (injection)")
-vente = reseau_vente.get_var_value("GridFlow")
+    reseau_vente = problem.get_component("Réseau Enedis (injection)")
+    vente = reseau_vente.get_var_value("GridFlow")
 
-df = pd.DataFrame({
-    "heure": range(len(achat)),
-    "achat_MW": achat,
-    "vente_MW": vente,
-    "charge_batt": charge,
-    "decharge_batt": decharge,
-})
-df.to_csv(os.path.join(RESULTS_DIR, "C:/Users/marti/OneDrive/Desktop/UE14/Mini_Projet/Cairn/results_first_model/bilan_horaire.csv"),
-          sep=";", decimal=".", index=False)
-print(df.head(24))
-print("Résultats exportés dans :", RESULTS_DIR)
+    df = pd.DataFrame({
+        "heure": range(len(achat)),
+        "achat_MW": achat,
+        "vente_MW": vente,
+        "charge_batt": charge,
+        "decharge_batt": decharge,
+    })
+    df.to_csv(os.path.join(simuPath, "bilan_horaire.csv"),
+            sep=";", decimal=".", index=False)
+    print(df.head(24))
+    print("Résultats exportés dans :", simuPath)
 
-# bien de moyenner sur 5 ans pour voir
+    # bien de moyenner sur 5 ans pour voir
