@@ -10,6 +10,10 @@ app_home = os.getcwd()
 simuPath = os.path.join(app_home, 'results') # dossier où seront stockés les résultats de simulation
 dataPath = os.path.join(app_home, 'data')    # dossier contenant les données
 
+if os.path.exists(simuPath):
+	shutil.rmtree(simuPath)
+os.makedirs(simuPath)
+
 simuFile = 'model.json'       # Nom du fichier d'étude
 simuFull = os.path.join(simuPath, simuFile)
 shutil.copy(os.path.join(dataPath, simuFile), simuFull)
