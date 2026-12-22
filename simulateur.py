@@ -59,8 +59,8 @@ class Project():
         params = {
             "latitude": lat,
             "longitude": lon,
-            "start_date": "2020-01-01",
-            "end_date": "2025-12-31",
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31",
             "hourly": ["global_tilted_irradiance"],
             "tilt": inclinaison,
             "azimuth": direction,
@@ -229,5 +229,3 @@ if __name__ == "__main__":
             sep=";", decimal=".", index=False)
     print(df.head(24))
     print("Résultats exportés dans :", app.simuPath)
-
-    # bien de moyenner sur 5 ans pour voir

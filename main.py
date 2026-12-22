@@ -188,5 +188,4 @@ if st.button("Optimiser !"):
 			sep=";", decimal=".", index=False)
 	print(df.head(24))
 	print("Résultats exportés dans :", app.simuPath)
-
-	st.dataframe(df)
+	st.line_chart(df, x="heure")
